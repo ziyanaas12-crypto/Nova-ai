@@ -40,11 +40,15 @@ button:active{opacity:.7}
 </div>
 <script>
 function speak(text){
-const u=new SpeechSynthesisUtterance(text);
-u.lang="hi-IN";
-speechSynthesis.speak(u);
-}
-function add(text,cls){
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "hi-IN";
+  u.rate = 0.88;
+  u.pitch = 0.85;
+  u.volume = 1;
+  speechSynthesis.speak(u);
+  }
+  function add(text,cls){
 const d=document.createElement("div");
 d.className="msg "+cls;
 d.textContent=text;
